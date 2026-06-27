@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VaultX — My Vault</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body class="vault-page">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">🔐 VaultX</div>
+    <div class="nav-right">
+      <span class="nav-user">👤 {{ username }}</span>
+      <a href="/logout" class="btn btn-outline btn-sm">Logout</a>
+    </div>
+  </nav>
+
+  <div class="vault-container">
+
+    <!-- Header Row -->
+    <div class="vault-header">
+      <div>
+        <h2>My Passwords</h2>
+        <p class="vault-sub">All passwords are encrypted with AES-256</p>
+      </div>
+      <button class="btn btn-primary" onclick="openModal()">+ Add Password</button>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search by site name..." oninput="loadPasswords()"/>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">✅ Copied to clipboard!</div>
+
+    <!-- Password List -->
+    <div id="passwordList" class="password-list">
+      <div class="loading">Loading your vault...</div>
+    </div>
+
+  </div>
+
+  <!-- Add Password Modal -->
+  <div id="modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Add New Password</h3>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+
+      <div class="field">
+        <label>Site / App Name</label>
+        <input type="text" id="siteName" placeholder="e.g. Facebook, Gmail"/>
+      </div>
+      <div class="field">
+        <label>Username / Email</label>
+        <input type="text" id="siteUser" placeholder="e.g. john@gmail.com"/>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="input-wrap">
+          <input type="password" id="sitePass" placeholder="Enter or generate a password"/>
+          <button type="button" class="eye-btn" onclick="togglePwd('sitePass', this)">👁</button>
+        </div>
+      </div>
+
+      <!-- Password Generator -->
+      <div class="generator-bar">
+        <button class="btn btn-ghost btn-sm" onclick="generatePassword()">⚡ Generate Strong Password</button>
+        <div class="gen-options">
+          <label><input type="checkbox" id="genUpper" checked/> A-Z</label>
+          <label><input type="checkbox" id="genNums" checked/> 0-9</label>
+          <label><input type="checkbox" id="genSyms" checked/> !@#</label>
+          <select id="genLen">
+            <option value="12">12 chars</option>
+            <option value="16" selected>16 chars</option>
+            <option value="20">20 chars</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="modalError" class="alert alert-error hidden"></div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="savePassword()">Save Password</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/vault.js') }}"></script>
+</body>
+</html>

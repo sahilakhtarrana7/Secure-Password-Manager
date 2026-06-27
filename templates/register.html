@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VaultX — Register</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body class="auth-page">
+
+  <div class="auth-card">
+    <div class="brand">
+      <div class="brand-icon">🔐</div>
+      <h1>VaultX</h1>
+      <p class="brand-sub">Create your secure vault</p>
+    </div>
+
+    {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form action="/register" method="POST" class="auth-form">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Choose a username" required autofocus/>
+      </div>
+      <div class="field">
+        <label>Master Password</label>
+        <div class="input-wrap">
+          <input type="password" name="master_password" id="masterPwd" placeholder="Create a strong master password" required/>
+          <button type="button" class="eye-btn" onclick="togglePwd('masterPwd', this)">👁</button>
+        </div>
+        <small class="hint">⚠ Remember this password — it cannot be recovered!</small>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Create Vault</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="/login">Login here</a></p>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>
